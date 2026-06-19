@@ -1,7 +1,7 @@
 "use client";
 
 import { UserButton } from '@clerk/nextjs';
-import { LayoutGrid, PiggyBank, ReceiptText, ShieldCheck } from 'lucide-react';
+import { LayoutGrid, PiggyBank, ReceiptText, ShieldCheck, Target } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -29,6 +29,12 @@ function SideNav() {
     },
     {
       id: 4,
+      name: 'Smart Goals',
+      icon: Target,
+      path: '/dashboard/goals'
+    },
+    {
+      id: 5,
       name: 'Upgrade',
       icon: ShieldCheck,
       path: '/dashboard/upgrade'

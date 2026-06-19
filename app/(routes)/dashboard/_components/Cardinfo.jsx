@@ -1,7 +1,7 @@
-import { PiggyBank, ReceiptIcon, ReceiptText, WalletIcon } from 'lucide-react'
+import { PiggyBank, ReceiptText, WalletIcon, Target } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 
-function Cardinfo({budgetList}) {
+function Cardinfo({budgetList, totalGoalSaved = 0}) {
     const [totalBudget,setTotalBudget]=useState(0);
     const [totalSpend,setTotalSpend]=useState(0);
 
@@ -23,7 +23,7 @@ function Cardinfo({budgetList}) {
   return (
     <div>
     {budgetList?.length>0?
-    <div className='mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
+    <div className='mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5'>
         <div className='p-7 border rounded-lg flex items-center justify-between'>
             <div>
             <h2 className='text-sm'>Total Budget</h2>
@@ -45,10 +45,18 @@ function Cardinfo({budgetList}) {
             </div>
             <WalletIcon className='bg-blue-100 p-3 h-12 w-12 rounded-full'/>
         </div>
+        <div className='p-7 border rounded-lg flex items-center justify-between bg-gradient-to-br from-violet-50 to-purple-50 border-violet-200'>
+            <div>
+            <h2 className='text-sm text-violet-600 font-medium'>Total Saved 🎯</h2>
+            <h2 className='font-bold text-2xl text-violet-700'>₹{totalGoalSaved.toLocaleString()}</h2>
+            <h2 className='text-xs text-violet-400'>Smart Goals</h2>
+            </div>
+            <Target className='bg-violet-100 text-violet-600 p-3 h-12 w-12 rounded-full'/>
+        </div>
     </div>
     :
-    <div className='mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
-        {[1, 2, 3].map((item, index) => (
+    <div className='mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5'>
+        {[1, 2, 3, 4].map((item, index) => (
   <div
     key={index}
     className='h-[110px] w-full bg-slate-200 animate-pulse rounded-lg'
@@ -61,4 +69,4 @@ function Cardinfo({budgetList}) {
   )
 }
 
-export default Cardinfo
+export default Cardinfo
